@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { SERVICES, PASS_STYLES, SHOP } from "../data.js";
 import { uiActions, useUI } from "../ui/store.js";
 import { useDialog } from "../ui/useDialog.js";
-import { lockScroll } from "../scroll.js";
 import { phoneClick } from "../ui/phone.js";
 
 function Chips({ label, items, value, onChange }) {
@@ -47,10 +46,9 @@ export default function CounterPass() {
 function PassDialog({ pass }) {
   const ref = useRef(null);
   const close = () => uiActions.closePass();
-  useEffect(() => { lockScroll(true); return () => lockScroll(false); }, []);
   useDialog(ref, close, pass.opener);
   return (
-    <div ref={ref} role="dialog" aria-modal="true" aria-label="Counter pass" data-lenis-prevent
+    <div ref={ref} role="dialog" aria-modal="true" aria-label="Counter pass"
       className="fixed inset-0 z-[110] flex flex-col overflow-y-auto" style={{ background: "#231712", color: "#FFFDF9" }}>
       <div className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-5 py-10">
         <div className="sc-in rounded-[28px] border-[1.5px] border-[#FFFDF9] p-6 text-[#231712] md:p-9" style={{ background: "linear-gradient(150deg,#F7C6D3,#C9B6F2 60%,#FFD9B8)", boxShadow: "6px 6px 0 #E0284F" }}>

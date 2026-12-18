@@ -21,8 +21,8 @@ export default function Hero() {
     if (reducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.from(".h-line > span", { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.08, delay: 0.1 });
-      gsap.from(".h-fade", { y: 18, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.5 });
-      gsap.from(".h-stage", { scale: 0.9, opacity: 0, duration: 1.6, ease: "expo.out", delay: 0.2 });
+      gsap.from(".h-fade", { y: 12, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.05, delay: 0.15 });
+      gsap.from(".h-stage", { scale: 0.94, opacity: 0, duration: 1, ease: "expo.out", delay: 0.1 });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -30,7 +30,7 @@ export default function Hero() {
   return (
     <section ref={root} id="top" className="mesh relative isolate overflow-hidden pt-24 md:pt-28">
       <div className="mx-auto grid min-h-[calc(100svh-6rem)] w-full max-w-[1280px] items-center gap-4 px-[var(--pad)] pb-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
-        <div className="relative z-10 order-2 md:order-1">
+        <div className="relative z-10 order-1">
           <div className="h-fade mb-5 flex flex-wrap items-center gap-2">
             <OpenPill />
             <span className="open-pill" style={{ background: "#FFFDF9" }}>Collierville, TN</span>
@@ -52,7 +52,7 @@ export default function Hero() {
           <p className="h-fade m-0 mt-4 text-[14px] text-[color:var(--ink-2)]">{SHOP.phone} · {SHOP.street}</p>
         </div>
 
-        <div className="h-stage relative order-1 h-[min(52svh,460px)] w-full min-w-0 md:order-2 md:h-[min(78svh,680px)]">
+        <div className="h-stage relative order-2 h-[min(42svh,380px)] w-full min-w-0 md:h-[min(78svh,680px)]">
           <div aria-hidden="true" className="pearl absolute left-1/2 top-1/2 h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-2xl" />
           <Suspense fallback={null}>
             <PolishScene className="absolute inset-0" color="#E0284F" />

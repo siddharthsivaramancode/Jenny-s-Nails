@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SHOP } from "./data.js";
-import { initSmoothScroll, scrollToTarget, reducedMotion } from "./scroll.js";
 import { phoneClick } from "./ui/phone.js";
 import Hero, { PhoneIcon } from "./components/Hero.jsx";
 import Showcase from "./components/Showcase.jsx";
@@ -20,34 +17,10 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const stop = initSmoothScroll();
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    // in-page anchors glide via Lenis
-    const onClick = (e) => {
-      const a = e.target.closest?.('a[href^="#"]');
-      if (!a) return;
-      const el = document.querySelector(a.getAttribute("href"));
-      if (!el) return;
-      e.preventDefault();
-      scrollToTarget(el);
-    };
-    document.addEventListener("click", onClick);
-
-    // section reveals
-    let ctx;
-    if (!reducedMotion()) {
-      ctx = gsap.context(() => {
-        gsap.utils.toArray(".reveal").forEach((el) => {
-          gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-        });
-      });
-      const t = setTimeout(() => ScrollTrigger.refresh(), 800);
-      return () => { clearTimeout(t); stop(); ctx.revert(); window.removeEventListener("scroll", onScroll); document.removeEventListener("click", onClick); };
-    }
-    return () => { stop(); window.removeEventListener("scroll", onScroll); document.removeEventListener("click", onClick); };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -80,7 +53,7 @@ export default function App() {
           <div>
             <p className="display m-0 text-[clamp(40px,7vw,88px)] font-semibold leading-none">Jenny's <em className="font-normal text-[color:var(--ballet)]">Nails</em></p>
             <p className="m-0 mt-3 opacity-80">{SHOP.address}</p>
-            <a href={`tel:${SHOP.tel}`} onClick={phoneClick} className="font-semibold text-[#FFFDF9]">{SHOP.phone}</a>
+            <a href={`tel:${SHOP.tel}`} onClick={phoneClick} className="inline-flex min-h-[44px] items-center font-semibold text-[#FFFDF9]">{SHOP.phone}</a>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
             <OpenPill className="text-[#231712]" />
@@ -88,6 +61,19 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <nav className="mbar" aria-label="Quick actions">
+        <a href={`tel:${SHOP.tel}`} onClick={phoneClick} className="mbar-main"><PhoneIcon s={19} />Call to book</a>
+        <a href={SHOP.mapsUrl} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Directions
+        </a>
+        <a href="#services">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h10" /></svg>Services
+        </a>
+        <a href="#visit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>Hours
+        </a>
+      </nav>
 
       <PassHost />
       <Toast />
